@@ -33,4 +33,4 @@ These are scoped but not yet built. Listed here so the repo's direction is clear
 - **Earnings-call signal extraction** — NLP sentiment/topic extraction from transcripts or filings for competitive intelligence; a natural crossover with the computational-economics repo.
 - **LLM evaluation & guardrails harness** — an evaluation/red-teaming harness for an LLM application, demonstrating the governance and trust rigor that matters as firms deploy client-facing GenAI.
 
-A healthcare-specific RL/alignment project (RLHF-style, aligning a small model toward clinically cautious language) lives in the [healthcare-ai](https://github.com/sknshah/healthcare-ai) repo instead, since it's more valuable there as the domain-expertise flagship than as a generic RL demo here.
+A healthcare-specific RL/alignment project (RLHF-style, aligning a small model toward clinically cautious language) lives in the [healthcare-ai](https://github.com/kshah317/healthcare-ai) repo instead, since it's more valuable there as the domain-expertise flagship than as a generic RL demo here.
