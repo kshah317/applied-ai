@@ -1,0 +1,48 @@
+{
+  "name": "Marlowe and Reed",
+  "about": "A made-up mid-sized UK fashion and home retailer. Every number here is invented for illustration. Swap in a real client's figures to rerun the tool.",
+  "currency": "GBP",
+  "bases_gbp_m": {
+    "total_revenue": 1200,
+    "online_revenue": 456,
+    "store_revenue": 744,
+    "store_labour_cost": 140,
+    "markdown_cost": 96,
+    "returns_cost": 52,
+    "customer_service_cost": 18,
+    "content_production_cost": 9,
+    "inventory_holding_cost": 38,
+    "supplier_disruption_cost": 22,
+    "shrink_cost": 21,
+    "marketing_spend": 60,
+    "logistics_cost": 85,
+    "back_office_cost": 45
+  },
+  "data_maturity_1_to_5": {
+    "sales_and_stock": 4,
+    "online_behaviour": 4,
+    "customer_crm": 3,
+    "store_operations": 2,
+    "supplier": 2,
+    "product_content": 3,
+    "contact_centre": 3,
+    "finance": 4,
+    "logistics": 3,
+    "store_sensors": 1,
+    "internal_documents": 3
+  },
+  "weights": {
+    "value": 0.5,
+    "feasibility": 0.35,
+    "risk": 0.15
+  },
+  "feasibility_weights": {
+    "data": 0.5,
+    "complexity": 0.3,
+    "speed": 0.2
+  },
+  "quadrant_cutoff": 50,
+  "speed_range_months": [3, 18],
+  "sensitivity_runs": 1000,
+  "sensitivity_seed": 7
+}
