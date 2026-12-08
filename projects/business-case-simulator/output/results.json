@@ -1,0 +1,25 @@
+{
+  "runs": 10000,
+  "p_positive_npv": 0.9997,
+  "npv_p10": 3.036544094906166,
+  "npv_p50": 5.910887412239589,
+  "npv_p90": 9.453711591946906,
+  "share_never_paid_back": 0.0,
+  "median_payback_months": 18.0,
+  "p_payback_12": 0.0028,
+  "p_payback_18": 0.5424,
+  "p_payback_24": 0.9706,
+  "p_payback_36": 1.0,
+  "drivers": {
+    "annual_benefit_gbp_m": 0.5194892354868924,
+    "realisation_share": 0.7724584107085841,
+    "build_cost_gbp_m": -0.10539443747794437,
+    "change_cost_gbp_m": -0.08089243511292435,
+    "team_cost_gbp_m_per_year": -0.1234910288149103,
+    "months_to_go_live": -0.16053626909736268,
+    "ramp_months": -0.1717952498299525
+  },
+  "idea_id": "UC02",
+  "idea_name": "Markdown and clearance pricing",
+  "recommendation": "Proceed"
+}

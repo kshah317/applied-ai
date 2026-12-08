@@ -1,0 +1,18 @@
+{
+  "retailer": "Marlowe and Reed",
+  "about": "Every range below is an invented planning assumption for a made-up retailer. Each range is written as low, most likely and high.",
+  "horizon_months": 36,
+  "discount_rate_per_year": 0.10,
+  "runs": 10000,
+  "seed": 11,
+  "realisation_share": [0.35, 0.65, 1.0],
+  "cost_multiplier": [0.9, 1.0, 1.6],
+  "delay_multiplier": [0.9, 1.0, 1.8],
+  "change_cost_share_of_build": [0.15, 0.25, 0.45],
+  "team_cost_gbp_m_per_year": [0.4, 0.6, 1.1],
+  "ramp_months": [4, 9, 15],
+  "decision_rules": {
+    "proceed": {"p_positive_npv": 0.9, "p_payback_24": 0.75},
+    "proceed_with_conditions": {"p_positive_npv": 0.7}
+  }
+}
