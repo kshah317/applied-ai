@@ -9,7 +9,7 @@ Each project starts with a question a business would really ask. It uses made-up
 | Project | The question | What you get |
 |---|---|---|
 | [AI use case prioritiser](projects/ai-use-case-prioritiser) | A retailer has eighteen AI ideas and money for a few. Which ones come first? | A ranked list, a four zone chart and a phased roadmap |
-
+| [Business case simulator](projects/business-case-simulator) | The top ranked idea needs funding. What will it cost, what will it return and how certain is that? | A three year business case with likelihoods, a cash chart and a one page summary |
 
 ## A Note On The Data
 

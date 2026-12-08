@@ -1,46 +1,48 @@
 # AI Use Case Prioritiser
 
-Picture a retailer with eighteen AI ideas and the budget for a handful. Everyone in the room has a favourite. I wanted to see if a simple, open score could settle the argument, or at least make it a better one.
+A retailer with eighteen AI ideas and a limited budget faces a familiar problem. Each idea has an advocate, and there is rarely an agreed way to choose between them. This project tests whether a simple and transparent scoring method can bring structure to that decision.
 
-## Why I Built This
+## Purpose
 
-Most AI projects online start with a model. Most AI projects inside a business start with a long list of ideas and no fair way to pick. Choosing well matters more than building well. A great model for a weak idea is money wasted. So I built the choosing step.
+Most AI projects published online begin with a model. Most AI projects inside organisations begin with a long list of ideas and no fair method of selection. Choosing well matters more than building well, because a strong model applied to a weak idea wastes money. This project addresses the selection step.
 
-## The Story
+## Approach
 
-I made up a UK fashion and home retailer called Marlowe and Reed. It sells about £1.2bn a year, has a big online arm and has patchy data in its stores. Then I wrote eighteen AI ideas for it, from pricing and returns to staff rotas and store cameras.
+I created a fictional UK fashion and home retailer called Marlowe and Reed. It has annual sales of about £1.2bn, a large online business and limited data in its stores. I then wrote eighteen AI ideas for it, ranging from pricing and returns to staff scheduling and store cameras.
 
-Each idea gets three scores.
+Each idea receives three scores.
 
-- **Value.** The money it could save or earn. I work this out from the retailer's own costs and sales, so a bigger markdown bill makes a pricing idea worth more.
-- **Feasibility.** How ready the data is, how hard it is to build and how fast it pays off.
-- **Safety.** How much legal, privacy or brand risk comes with it.
+- **Value.** The money the idea could save or earn, calculated from the retailer's own costs and sales. A larger markdown bill makes a pricing idea worth more.
+- **Feasibility.** How ready the data is, how difficult the idea is to build and how quickly it pays off.
+- **Safety.** How much legal, privacy or brand risk the idea carries.
 
-I blend the three into one priority score and drop each idea into a simple box with four zones. Do first, Build toward, Quick win and Park.
+The three scores are combined into one priority score. Each idea is then placed in one of four zones, Do first, Build toward, Quick win and Park.
 
 ![The prioritisation chart](output/prioritisation_matrix.png)
 
-## What Came Out
+## Findings
 
-Markdown pricing, personalised recommendations and returns prediction led the list. Seven ideas landed in Do first. At the midpoint they are worth about £41m a year for about £10m to build. These are made-up numbers, so read them as a demo of the method and not as a forecast.
+Markdown pricing, personalised recommendations and returns prediction ranked highest. Seven ideas fall in the Do first zone. At the midpoint they are worth about £41m a year for about £10m to build. These figures are invented, so they demonstrate the method and should not be read as a forecast.
 
-Two results made me smile. Store staff scheduling is worth a lot, but it sits in Build toward because the store data is weak. The advice is to fix the data first. Camera-based theft detection came near the bottom. Weak store data and heavy privacy risk pull it down, even though the prize looks nice.
+Two results deserve comment. Store staff scheduling carries high value but sits in Build toward, because the store data is weak. The sensible course is to improve the data first. Camera-based theft detection ranks near the bottom, because weak data and heavy privacy risk outweigh the size of the prize.
 
-I also wanted to know if the answer was fragile. So I shook the weights 1,000 times, as if 1,000 different partners had different opinions. The top four ideas stayed in the top five at least 84 percent of the time. The ranking is not a fluke of one set of weights.
+To test robustness, I varied the weights 1,000 times to represent different stakeholder views. The top four ideas stayed in the top five in at least 84 percent of runs. The ranking therefore does not depend on one particular set of weights.
 
-## How It Works
+## Method
 
-No AI model sits inside the scoring. It is plain arithmetic so anyone can check it by hand. That is on purpose. A client will trust a number they can trace.
+No AI model is used in the scoring. It is plain arithmetic that anyone can check by hand, so a client can trace every number to its source. The value score ranks ideas against each other and does not stretch raw pounds onto a scale, because one very large idea would otherwise flatten all the others. The retailer is described in a single file, so adapting the tool to a real client means editing numbers and not code.
 
-The value score ranks ideas against each other. I did not stretch raw pounds onto a scale because one huge idea would flatten everything else. The retailer lives in a small file, so swapping in a real client means editing numbers and not code.
+## Next Step
+
+The top ranked idea feeds the [business case simulator](../business-case-simulator), which tests whether it pays back and how certain that answer is.
 
 ## What Is In The Folder
 
 ```
 ai-use-case-prioritiser/
-  retailer_profile.json     the made-up retailer and the weights
+  retailer_profile.json     the fictional retailer and the weights
   use_cases.csv             the eighteen ideas
-  scoring.py                all the scoring maths
+  scoring.py                all the scoring arithmetic
   report.py                 writes the ranking, roadmap and chart
   run.py                    the file you run
   tests.py                  checks that keep the scoring honest
@@ -57,11 +59,11 @@ python3 -m unittest tests.py -v
 
 ## Using It On A Real Client
 
-Replace the numbers in `retailer_profile.json` with the client's costs and data ratings. Edit or add rows in `use_cases.csv`. Run it again. The chart and roadmap rebuild themselves.
+Replace the numbers in `retailer_profile.json` with the client's costs and data ratings. Edit or add rows in `use_cases.csv`. Run the tool again, and the chart and roadmap rebuild themselves.
 
-## Limits
+## Limitations
 
-- Every number is invented, and the impact ranges are my own assumptions and not industry benchmarks.
-- A score starts a conversation. It does not make the decision.
-- Each idea is scored alone. Some overlap, like the two ideas that both cut returns, so adding their values together would overstate the prize.
-- Value is the yearly run rate after full rollout. It ignores the slow ramp up.
+- Every figure is invented, and the impact ranges are my own assumptions and not industry benchmarks.
+- A score informs a discussion. It does not make the decision.
+- Each idea is scored alone. Some ideas overlap, such as the two that both reduce returns, so adding their values together would overstate the total.
+- Value is the yearly run rate after full rollout. It ignores the slow initial build up.
